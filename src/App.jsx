@@ -1,6 +1,18 @@
-import { useEffect } from 'react'
+import { Component, useEffect } from 'react'
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Home, Projects, Project, About, Contact } from './pages.jsx'
+
+// If a page ever fails to render, show a message instead of a blank screen, and recover on the next click.
+class Guard extends Component {
+  state = { err: null, key: this.props.k }
+  static getDerivedStateFromError(err) { return { err } }
+  static getDerivedStateFromProps(p, s) { return p.k !== s.key ? { err: null, key: p.k } : null }
+  componentDidCatch(err) { console.error('Page error:', err) }
+  render() {
+    if (!this.state.err) return this.props.children
+    return <section className="wrap page"><h1 className="h1 sm">Something went wrong</h1><p className="lead">Try another page from the menu, or reload.</p><pre className="err">{String(this.state.err.message || this.state.err)}</pre></section>
+  }
+}
 
 function Glow() {
   // soft light that follows the pointer (off on touch screens and for reduced motion)
@@ -15,7 +27,7 @@ function Glow() {
 
 export default function App() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) }, [pathname])
   return (
     <>
       <Glow />
@@ -27,7 +39,8 @@ export default function App() {
           ))}
         </nav>
       </header>
-      <main>
+      <main key={pathname}>
+        <Guard k={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
@@ -36,6 +49,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Home />} />
         </Routes>
+        </Guard>
       </main>
       <footer className="foot">© 2026 Kowsya Mutkundu. Built in Goa.</footer>
     </>

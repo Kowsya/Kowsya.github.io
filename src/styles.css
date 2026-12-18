@@ -1,6 +1,6 @@
 :root{--bg:#090912;--panel:#12122a;--line:#2a2a52;--ink:#eef0ff;--mut:#9a9dc4;--soft:#b9bce6;--v:#8b7cff;--m:#5eead4;--g:#ffc97a;--p:#ff7ab6;--gx:50vw;--gy:30vh}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 'Plus Jakarta Sans',system-ui,sans-serif;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:34px 34px;min-height:100vh}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--g);outline-offset:3px}
@@ -68,4 +68,6 @@ h2{font-size:1.9rem;margin:70px 0 28px}
 .grow{transform-box:fill-box;transform-origin:left;animation:gr 3s ease-in-out infinite}@keyframes gr{0%{transform:scaleX(.2)}40%,100%{transform:scaleX(1)}}
 .breathe{transform-box:fill-box;transform-origin:center;animation:br 4s ease-in-out infinite}@keyframes br{50%{transform:scale(1.18)}}
 @media(max-width:860px){.hero,.detail,.about .two{grid-template-columns:1fr}.grid3,.grid2,.panels{grid-template-columns:1fr}.nav{gap:14px;padding:0 20px}.nav nav{gap:16px}.brand{font-size:.95rem}.hero{min-height:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.err{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:12px;color:var(--g);white-space:pre-wrap;font-size:.85rem}
+main{min-height:60vh}
