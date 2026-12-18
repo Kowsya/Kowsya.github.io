@@ -31,19 +31,19 @@ export function Home() {
       <section className="hero wrap">
         <div>
           <span className="pill">AI / ML engineer, Goa</span>
-          <h1>Kowsya<br />Mutkundu</h1>
-          <p className="lead">I build agentic systems, language models and the pipelines that put them in front of real people.</p>
+          <h1>Kowsya<br /><em>Mutkundu</em></h1>
+          <p className="lead">MSc Artificial Intelligence at Goa University. I have worked on agentic AI, language models, deep learning and MLOps projects, several of them deployed online. Ready for opportunities in AI and ML.</p>
           <Link to="/projects" className="btn">View projects</Link>
         </div>
         <div className="const-wrap">
           <Constellation />
-          <p className="hint">Hover a star to light up related projects. Click to open one.</p>
+          <p className="hint">Each star is a project. Hover to preview it and light up related work, click to open it.</p>
         </div>
       </section>
       <section className="wrap panels">
-        <div className="panel c-v"><b>Research</b><span>Reinforcement learning, generative models, medical imaging</span></div>
-        <div className="panel c-m"><b>Engineering</b><span>FastAPI, Docker, CI/CD, Google Cloud Run</span></div>
-        <div className="panel c-g"><b>Languages</b><span>NLP and translation for Hindi and Konkani</span></div>
+        <div className="panel c-v"><b>Research</b><span>Worked on reinforcement learning, generative models and medical imaging</span></div>
+        <div className="panel c-m"><b>Engineering</b><span>Deployed projects with FastAPI, Docker, CI/CD and Google Cloud Run</span></div>
+        <div className="panel c-g"><b>Languages</b><span>Studied NLP and machine translation for Hindi and Konkani</span></div>
       </section>
       <section className="wrap">
         <h2>Recent builds</h2>
@@ -60,7 +60,7 @@ export function Projects() {
   return (
     <section className="wrap page">
       <h1 className="h1">Projects</h1>
-      <p className="lead">Selected builds from my MSc, with live demos where they exist.</p>
+      <p className="lead">Projects from my MSc and earlier coursework, with live demos where they exist.</p>
       <div className="chips" role="group" aria-label="Filter projects">
         {FILTERS.map(([k, t]) => <button key={k} aria-pressed={f === k} onClick={() => setF(k)}>{t}</button>)}
       </div>
@@ -99,17 +99,17 @@ export function Project() {
 export function About() {
   return (
     <section className="wrap page about">
-      <h1 className="h1">Models that leave<br />the notebook.</h1>
+      <h1 className="h1">About</h1>
       <div className="two">
         <div>
-          <p className="long">I&rsquo;m an AI/ML engineer from Goa, finishing an MSc in Artificial Intelligence at Goa University. I train models, test them properly, then ship them: containerised, deployed and usable by real people.</p>
-          <p className="long">I also work on Hindi and Konkani, languages that most AI tools still handle poorly, and I bring a designer&rsquo;s eye from my creative side to how a project looks and feels.</p>
+          <p className="long">I&rsquo;m from Goa and currently doing an MSc in Artificial Intelligence at Goa University (2025 to 2027), after a Bachelor of Computer Application at Don Bosco College with a CGPA of 9.46.</p>
+          <p className="long">During my MSc I worked on projects across agentic AI, language models, deep learning, reinforcement learning and MLOps, and deployed several of them online. I also built a Hindi POS tagger and evaluated Hindi-Konkani machine translation. For my BCA final-year project I led a team that built a full-stack PHP and MySQL platform. My creative and graphic design background shapes how I approach interfaces.</p>
           <div className="edu">
             <div><b className="c-v">2025 to 2027</b><span>MSc Artificial Intelligence, Goa University</span></div>
             <div><b className="c-m">2022 to 2025</b><span>Bachelor of Computer Application, Don Bosco College, Goa. CGPA 9.46</span></div>
           </div>
         </div>
-        <dl className="skills">
+        <dl className="skills" aria-label="Areas and tools I have worked with">
           {[['AI and ML', 'Machine learning, deep learning, reinforcement learning, generative models, computer vision'],
             ['Language and agents', 'Transformers, fine-tuning (SFT, DPO, QLoRA), RAG, LangGraph, machine translation'],
             ['MLOps and cloud', 'FastAPI, Docker, CI/CD, Google Cloud Run, Render'],
@@ -125,8 +125,8 @@ export function About() {
 export function Contact() {
   return (
     <section className="wrap page">
-      <h1 className="h1 wide">Let&rsquo;s talk about what you&rsquo;re building.</h1>
-      <p className="lead">Open to AI and ML roles, research collaborations and interesting projects.</p>
+      <h1 className="h1 wide">Open to opportunities.</h1>
+      <p className="lead">I am completing my MSc and ready to take on AI and ML roles, as well as research or project collaborations. You can reach me through any of these.</p>
       <div className="rows">
         <a href={'mailto:' + EMAIL}><span>Email</span><b>{EMAIL}</b></a>
         <a href={LINKEDIN} target="_blank" rel="noreferrer"><span>LinkedIn</span><b className="c-m">linkedin.com/in/kowsya-mutkundu</b></a>
